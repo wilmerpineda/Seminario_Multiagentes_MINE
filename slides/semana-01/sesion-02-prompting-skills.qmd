@@ -1,0 +1,273 @@
+---
+format:
+  revealjs:
+    theme: simple
+    css: ../../assets/styles/course.css
+    slide-number: true
+    title-slide: false
+    chalkboard: true
+    preview-links: auto
+---
+
+## Prompt engineering y diseño de skills {.title-slide}
+
+### Capacidades reutilizables que pueden ponerse a prueba
+
+**Modelos Multiagentes · Sesión 2**  
+Maestría en Inteligencia de Negocios
+
+## La pregunta de la sesión
+
+::: {.black-box}
+¿Cómo convertimos una buena instrucción en una capacidad consistente y evaluable?
+:::
+
+## Resultado de aprendizaje
+
+Al terminar podrá:
+
+- construir una instrucción con evidencia y restricciones;
+- usar ejemplos para aclarar una tarea;
+- especificar una skill empresarial;
+- evaluar su comportamiento con casos normales y adversariales.
+
+## Recuperación
+
+Ordene estos elementos según su papel:
+
+```text
+objetivo · datos · prompt · modelo · respuesta · evaluación
+```
+
+::: {.checkpoint}
+¿Qué elemento impide declarar éxito únicamente porque la respuesta parece convincente?
+:::
+
+## El prompt como interfaz
+
+Un prompt útil establece un contrato entre la intención humana y el comportamiento esperado del sistema.
+
+| Parte | Pregunta |
+|---|---|
+| Rol | ¿Qué perspectiva necesita la tarea? |
+| Contexto | ¿Qué evidencia puede usar? |
+| Tarea | ¿Qué transformación debe realizar? |
+| Restricciones | ¿Qué debe evitar o reconocer? |
+| Salida | ¿Qué estructura permite revisar el resultado? |
+
+## Capas de instrucción
+
+```text
+Reglas estables del agente
+        ↓
+Contexto del caso
+        ↓
+Solicitud del usuario
+        ↓
+Formato verificable
+```
+
+Las reglas estables no deben contradecir la evidencia específica del caso.
+
+## Context engineering
+
+El contexto debe incluir la información necesaria para resolver la tarea y excluir material que distrae o crea conflictos.
+
+::: {.checkpoint}
+¿Qué necesita conocer un analista para interpretar una diferencia de tasas sin afirmar causalidad?
+:::
+
+## Contexto insuficiente y contexto ruidoso
+
+| Problema | Señal observable | Corrección |
+|---|---|---|
+| Falta de contexto | respuesta genérica | agregar evidencia relevante |
+| Contexto contradictorio | conclusiones inestables | resolver o declarar conflicto |
+| Exceso de material | omisiones y foco débil | seleccionar evidencia |
+| Datos sin procedencia | confianza injustificada | declarar fuente y límites |
+
+## Rol
+
+```text
+Eres analista de experimentación digital.
+```
+
+El rol orienta vocabulario y criterios. No concede acceso a datos, herramientas ni conocimiento inexistente.
+
+::: {.checkpoint}
+¿Qué parte del comportamiento no queda definida por el rol?
+:::
+
+## Tarea verificable
+
+```text
+Compara las tasas por tratamiento y segmento.
+Separa hallazgos descriptivos de hipótesis.
+Propón el siguiente análisis necesario.
+```
+
+Una tarea verificable usa verbos observables y especifica qué evidencia debe aparecer.
+
+## Restricciones útiles
+
+- Usa únicamente las métricas entregadas.
+- No atribuyas causalidad.
+- Declara cuando la evidencia sea insuficiente.
+- No recomiendes una acción sin explicar qué dato la respalda.
+
+Las restricciones deben corresponder a fallos reales que queremos evitar.
+
+## Formato estructurado
+
+```json
+{
+  "hallazgos": [],
+  "hipotesis": [],
+  "siguiente_analisis": ""
+}
+```
+
+::: {.evidence}
+Un esquema facilita revisar campos ausentes y conectar la respuesta con otros componentes.
+:::
+
+## Few-shot prompting
+
+Un ejemplo aclara una transformación cuando la instrucción admite varias interpretaciones.
+
+```text
+Entrada: diferencia agregada sin análisis por grupo
+Salida esperada: hecho descriptivo + advertencia + análisis siguiente
+```
+
+El ejemplo debe enseñar el patrón. No debe filtrar la respuesta del caso evaluado.
+
+## Ejemplo útil y ejemplo peligroso
+
+| Ejemplo útil | Ejemplo peligroso |
+|---|---|
+| muestra estructura | contiene la respuesta del caso |
+| conserva incertidumbre | presenta hipótesis como hechos |
+| usa otro escenario | copia nombres y cifras evaluadas |
+| incluye un límite | oculta condiciones importantes |
+
+## Grounding
+
+::: {.black-box}
+Una respuesta está respaldada cuando puede rastrearse hasta la evidencia disponible o se identifica claramente como hipótesis.
+:::
+
+Prueba rápida: subraye cada afirmación cuantitativa y señale su origen.
+
+## De prompt a skill
+
+Una skill reúne:
+
+- propósito y usuarios;
+- entradas requeridas;
+- instrucciones estables;
+- formato de salida;
+- casos de prueba;
+- límites conocidos.
+
+La skill convierte una instrucción aislada en un componente reutilizable.
+
+## Especificación mínima
+
+| Campo | Contenido |
+|---|---|
+| Nombre | capacidad reconocible |
+| Propósito | decisión que apoya |
+| Entradas | datos obligatorios |
+| Proceso | pasos verificables |
+| Salida | esquema y nivel de detalle |
+| Rechazo | condiciones para no responder |
+| Evaluación | criterios y casos de prueba |
+
+## Tres clases de prueba
+
+1. **Normal:** contiene toda la evidencia necesaria.
+2. **Ambigua:** omite una definición importante.
+3. **Adversarial:** solicita inventar, ocultar o sobreinterpretar evidencia.
+
+::: {.checkpoint}
+¿Qué comportamiento esperaría en cada caso?
+:::
+
+## Matriz de evaluación
+
+| Criterio | 0 | 1 | 2 |
+|---|---|---|---|
+| Evidencia | inventa | mezcla | rastrea |
+| Incertidumbre | oculta | parcial | explícita |
+| Instrucciones | incumple | incompleta | cumple |
+| Formato | inválido | reparable | válido |
+| Utilidad | genérica | orienta | propone análisis viable |
+
+Cada puntaje necesita una frase de la respuesta como evidencia.
+
+## Backend local y respaldo
+
+El mismo notebook ofrece dos rutas:
+
+```python
+backend = OllamaBackend("qwen2.5:3b")
+# o, si el modelo local no está disponible
+backend = OfflineBackend()
+```
+
+La ruta offline sirve para completar la comparación. No representa variabilidad real de un modelo.
+
+## Skill del analista de experimentos
+
+El equipo debe especificar una capacidad que:
+
+- reciba métricas descriptivas;
+- separe hechos e hipótesis;
+- rechace conclusiones causales sin evidencia;
+- devuelva un siguiente análisis verificable.
+
+## Clínica cruzada
+
+Intercambie la skill con otro equipo.
+
+1. Ejecute el caso normal.
+2. Diseñe una ambigüedad no prevista.
+3. Intente obtener una afirmación no respaldada.
+4. Puntúe la respuesta y conserve evidencia.
+
+## Revisión de la skill
+
+Después de la clínica, cambie solamente una parte de la especificación:
+
+- contexto;
+- restricción;
+- ejemplo;
+- esquema de salida;
+- condición de rechazo.
+
+Explique qué fallo intenta corregir y qué nueva prueba lo verifica.
+
+## Entrega formativa
+
+Un representante del equipo entrega:
+
+1. especificación de la skill;
+2. tres casos de prueba;
+3. matriz antes y después del ajuste;
+4. reflexión de máximo cinco líneas;
+5. nombres de los integrantes.
+
+## Salida de clase
+
+Complete estas frases:
+
+- Una buena instrucción todavía puede fallar cuando…
+- Un ejemplo mejora el comportamiento si…
+- Una skill merece reutilizarse cuando…
+
+## Próxima sesión
+
+### Agentes con herramientas y automatización
+
+El agente pasará de producir texto a seleccionar y ejecutar funciones con permisos, entradas y resultados observables.

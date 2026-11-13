@@ -1,0 +1,46 @@
+---
+title: "Sesión XX · Título"
+subtitle: "Modelos Multiagentes"
+format:
+  revealjs:
+    theme: simple
+    css: ../../assets/styles/course.css
+    slide-number: true
+    title-slide: false
+    chalkboard: true
+    preview-links: auto
+---
+
+## Sesión XX · Título {.title-slide}
+
+### Pregunta que orienta la sesión
+
+## Resultado de aprendizaje
+
+Al terminar, el estudiante podrá **verbo observable + evidencia**.
+
+## Intuición
+
+## Abramos la caja
+
+::: {.black-box}
+Mecanismo, entradas, decisiones y salida observable.
+:::
+
+## Implementación
+
+## Evidencia
+
+::: {.evidence}
+Resultado que permite evaluar el comportamiento del agente.
+:::
+
+## Comprobación
+
+::: {.checkpoint}
+Predicción breve antes de ejecutar.
+:::
+
+## Límites y errores frecuentes
+
+## Salida de clase

@@ -1,0 +1,27 @@
+{
+  "course": "Modelos Multiagentes",
+  "timezone": "America/Bogota",
+  "default_visibility": "released_by_date",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Agentes inteligentes, prompting y diseño de skills",
+      "release_date": "2026-11-13",
+      "status": "released",
+      "slides": [
+        {"session": 1, "label": "Sesión 1 · Agentes inteligentes e IA autónoma", "path": "slides/semana-01/sesion-01-introduccion-agentes.qmd"},
+        {"session": 2, "label": "Sesión 2 · Prompt engineering y diseño de skills", "path": "slides/semana-01/sesion-02-prompting-skills.qmd"}
+      ],
+      "notebook": "notebooks/semana-01/index.qmd",
+      "lab": [
+        {"label": "Laboratorio 1 · Agentes y evidencia", "path": "labs/semana-01-agentes.qmd"},
+        {"label": "Laboratorio 2 · Skill y casos de prueba", "path": "labs/semana-01-skills.qmd"}
+      ],
+      "extras": [
+        {"label": "Diagnóstico interactivo", "path": "diagnostico/semana-01.html"},
+        {"label": "Canvas de agente empresarial", "path": "extras/canvas-agente.md"},
+        {"label": "Plantilla de skill", "path": "extras/plantilla-skill.md"}
+      ]
+    }
+  ]
+}

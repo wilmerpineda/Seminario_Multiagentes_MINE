@@ -1,0 +1,24 @@
+---
+title: "Modelos Multiagentes"
+subtitle: "Agentes inteligentes, conocimiento empresarial y coordinación"
+---
+
+Este sitio organiza las presentaciones, notebooks, actividades y materiales de apoyo del seminario de la Maestría en Inteligencia de Negocios.
+
+## Principio del curso
+
+Cada capacidad se estudia mediante un recorrido común:
+
+1. problema empresarial;
+2. mecanismo del agente;
+3. implementación reproducible;
+4. evidencia observable;
+5. límites y riesgos.
+
+## Primer bloque
+
+Las sesiones 1 y 2 introducen los agentes inteligentes y desarrollan el diseño de prompts, contexto y skills mediante un caso de experimentación digital.
+
+## Material liberado
+
+La versión pública se genera desde `release.json`. Los borradores y las soluciones docentes permanecen fuera del sitio estudiantil.

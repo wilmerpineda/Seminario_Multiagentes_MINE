@@ -1,0 +1,52 @@
+---
+title: "Laboratorio 1 · Agentes y evidencia"
+---
+
+## Resultado de aprendizaje
+
+Distinguir el comportamiento de un agente y evaluar cómo una instrucción cambia la respuesta obtenida sobre un caso empresarial.
+
+## Pregunta experimental
+
+¿Qué cambia en la respuesta cuando se agregan contexto, restricciones y un formato verificable?
+
+## Variables controladas
+
+- Mismo dataset de activaciones.
+- Mismo backend y modelo durante la comparación.
+- Misma pregunta empresarial.
+- Misma evidencia calculada por Python.
+
+## Configuraciones comparadas
+
+1. Instrucción ambigua: `Analiza este dataset`.
+2. Instrucción con contexto del experimento.
+3. Instrucción estructurada con evidencia, límites y formato.
+
+## Procedimiento
+
+1. Prediga el comportamiento antes de ejecutar cada configuración.
+2. Ejecute el notebook de la sesión 1.
+3. Conserve una frase representativa de cada respuesta.
+4. Puntúe evidencia, incertidumbre, utilidad y formato de 0 a 2.
+5. Identifique una afirmación que todavía requiera verificación.
+
+## Evidencia requerida
+
+| Configuración | Evidencia usada | Hipótesis separadas | Siguiente análisis | Puntaje total |
+|---|---|---|---|---:|
+| Ambigua |  |  |  |  |
+| Con contexto |  |  |  |  |
+| Estructurada |  |  |  |  |
+
+Adjunte el canvas del agente empresarial y una captura o fragmento textual que respalde la comparación.
+
+## Diagnóstico
+
+- ¿Qué mejora provino del prompt?
+- ¿Qué mejora provino de las métricas calculadas por Python?
+- ¿Qué problema no se resuelve agregando más instrucciones?
+
+## Conclusión y limitaciones
+
+Escriba máximo cinco líneas. Diferencie el resultado observado de su interpretación y declare si utilizó Ollama o el backend offline.

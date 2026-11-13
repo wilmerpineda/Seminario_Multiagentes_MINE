@@ -1,0 +1,13 @@
+---
+title: "Semana 1 · Notebooks"
+---
+
+## Sesión 1
+
+[Agentes y comparación de prompts](sesion_01_prompt_experiments.ipynb)
+
+## Sesión 2
+
+[Prompt engineering y diseño de skills](sesion_02_prompting_skills.ipynb)
+
+Ambos notebooks usan el backend offline por defecto para garantizar una primera ejecución. Cambie `USE_OLLAMA = True` cuando Ollama y `qwen2.5:3b` estén disponibles.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Reveal overflow check</title></head>
+<body>
+<pre id="result">waiting</pre>
+<iframe id="deck" style="position:absolute;left:-2000px;top:0;width:1050px;height:700px;border:0"></iframe>
+<script>
+const target = new URLSearchParams(location.search).get('target');
+const frame = document.getElementById('deck');
+const output = document.getElementById('result');
+frame.src = target;
+frame.addEventListener('load', async () => {
+  const win = frame.contentWindow;
+  for (let attempt = 0; attempt < 100 && !win.Reveal?.isReady(); attempt += 1) {
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+  const slides = [...frame.contentDocument.querySelectorAll('.reveal .slides > section')];
+  const results = [];
+  for (let index = 0; index < slides.length; index += 1) {
+    win.Reveal.slide(index);
+    await new Promise(resolve => setTimeout(resolve, 20));
+    const slide = slides[index];
+    results.push({
+      index,
+      title: slide.querySelector('h2')?.textContent?.trim() || '',
+      clientHeight: slide.clientHeight,
+      scrollHeight: slide.scrollHeight,
+      clientWidth: slide.clientWidth,
+      scrollWidth: slide.scrollWidth,
+      overflowY: slide.scrollHeight > slide.clientHeight + 2,
+      overflowX: slide.scrollWidth > slide.clientWidth + 2
+    });
+  }
+  output.textContent = JSON.stringify({target, count: results.length, results}, null, 2);
+});
+</script>
+</body></html>

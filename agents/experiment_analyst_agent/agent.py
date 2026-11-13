@@ -8,11 +8,8 @@ question, then returns a structured analytical response.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
-
-import ollama
-
 from .prompts import SYSTEM_PROMPT
+from .backends import ChatBackend, OllamaBackend
 from .data_loader import load_activations_data
 from .metrics import (
     compute_activation_rate,
@@ -45,8 +42,13 @@ class ExperimentAnalystAgent:
         model_name: Name of the Ollama model to use.
     """
 
-    def __init__(self, model_name: str = "qwen2.5:3b") -> None:
-        self.model_name = model_name
+    def __init__(
+        self,
+        model_name: str = "qwen2.5:3b",
+        backend: ChatBackend | None = None,
+    ) -> None:
+        self.backend = backend or OllamaBackend(model_name=model_name)
+        self.model_name = self.backend.name
 
     def analyze(self, business_context: str, user_question: str, path_data: str) -> AgentResponse:
         """Generate an analytical response based on context and user question.
@@ -76,14 +78,9 @@ class ExperimentAnalystAgent:
             },
         ]
 
-        response: dict[str, Any] = ollama.chat(
-            model=self.model_name,
-            messages=messages,
-        )
-
         return AgentResponse(
-            content=response["message"]["content"],
-            model=self.model_name,
+            content=self.backend.chat(messages),
+            model=self.backend.name,
         )
 
     @staticmethod
@@ -129,7 +126,7 @@ User question:
 {user_question}
 
 Instructions:
-- Use only the information provided in the business context.
+- Use only the evidence provided in this prompt.
 - If the evidence is insufficient, say so explicitly.
 - Separate facts, hypotheses, and recommended next analyses.
 - Keep the answer useful for a business audience.

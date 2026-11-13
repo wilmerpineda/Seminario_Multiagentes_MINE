@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Diagnóstico · Modelos Multiagentes</title>
+  <style>
+    :root{--ink:#101828;--muted:#52606d;--deep:#172029;--violet:#0f766e;--cyan:#b45309;--gold:#c8962d;--paper:#f4efe6;--card:#fffaf2;--line:#d8c7a4;--bad:#b42318;--good:#087443}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 10%,#c8962d29,transparent 28%),linear-gradient(135deg,#f4efe6,#f8f5ee 45%,#eef5f3);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}main{width:min(850px,calc(100% - 28px));margin:28px auto}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,42px);box-shadow:0 20px 50px #17202918}h1,h2{line-height:1.15;color:var(--deep)}.eyebrow{color:var(--violet);font-weight:800;text-transform:uppercase;font-size:.8rem}.muted{color:var(--muted)}label{display:block;font-weight:700;margin:16px 0 6px}input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit}.option{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:white;font-weight:500;cursor:pointer}.option:has(input:checked){border-color:var(--violet);background:#eaf5f3}button{border:0;border-radius:9px;padding:12px 18px;font:inherit;font-weight:750;cursor:pointer;background:var(--violet);color:white}button.secondary{background:#e9ded0;color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.hidden{display:none}.progress{height:9px;background:#e7e0d4;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan))}.status{min-height:24px;color:var(--bad);font-weight:700}details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:750}.correct{color:var(--good)}.incorrect{color:var(--bad)}@media(max-width:620px){.actions{flex-wrap:wrap}}
+  </style>
+</head>
+<body><main><section class="card">
+  <div id="welcome">
+    <p class="eyebrow">Modelos Multiagentes · Sesión 1</p>
+    <h1>Diagnóstico formativo</h1>
+    <p>Diez situaciones para reconocer agentes, evidencia y riesgos. Toma entre 10 y 15 minutos y no tiene calificación.</p>
+    <ul><li>Responda individualmente.</li><li>Discuta la explicación después de finalizar.</li><li>Descargue el resumen para conservar su resultado.</li></ul>
+    <label for="name">Nombre completo</label><input id="name" type="text" autocomplete="name" maxlength="100">
+    <p id="welcome-error" class="status"></p><button id="start">Comenzar</button>
+  </div>
+  <div id="quiz" class="hidden">
+    <p class="eyebrow" id="area"></p><div class="progress"><span id="progress"></span></div><p class="muted" id="counter"></p>
+    <h2 id="prompt"></h2><div id="options"></div><p id="quiz-status" class="status"></p>
+    <div class="actions"><button class="secondary" id="prev">Anterior</button><button id="next">Siguiente</button></div>
+  </div>
+  <div id="results" class="hidden">
+    <p class="eyebrow">Diagnóstico completado</p><h1>Perfil inicial</h1><p id="total"></p>
+    <p><button id="download">Descargar CSV resumen</button></p><h2>Retroalimentación</h2><div id="review"></div>
+  </div>
+</section></main>
+<script>
+const $=id=>document.getElementById(id),VERSION='ma-entry-2027.1';
+const Q=(area,prompt,options,answer,explanation)=>({area,prompt,options,answer,explanation});
+const questions=[
+Q('Concepto de agente','¿Cuál comportamiento aporta la evidencia más clara de agencia?',['Redactar un párrafo a solicitud','Responder desde un menú fijo','Consultar datos, elegir una acción autorizada y comprobar el resultado','Completar una frase'],2,'Un agente observa estado, decide y actúa dentro de límites. La calidad del texto no basta.'),
+Q('Concepto de agente','Un sistema resume el PDF que el usuario adjunta. ¿Cuál descripción es más prudente?',['Siempre es un agente autónomo','Es un asistente; faltan acciones y política de ejecución para demostrar mayor autonomía','Es una base de datos','Es un sistema multiagente'],1,'El resumen usa contexto, pero no demuestra selección autónoma de acciones.'),
+Q('Evidencia','Journey tiene mayor tasa agregada que MLD. ¿Qué puede afirmarse?',['Journey causa más activaciones','La tasa observada de Journey es mayor en los datos entregados','El diseño experimental es perfecto','Todos los segmentos mejoran'],1,'La tasa agregada es un hecho descriptivo. Las causas y los subgrupos necesitan análisis.'),
+Q('Evidencia','¿Qué respuesta muestra mejor manejo de incertidumbre?',['La batería explica el resultado','Probablemente todo se debe al segmento','La composición de segmentos es una hipótesis; comparemos tratamientos dentro de cada segmento','Journey debe implementarse mañana'],2,'La respuesta separa hipótesis de hecho y propone una prueba.'),
+Q('Prompting','¿Qué parte vuelve más verificable una instrucción?',['Actúa como genio','Sé creativo','Separa hechos, hipótesis y análisis siguientes en tres secciones','Responde muy bien'],2,'Una estructura observable permite revisar cumplimiento y omisiones.'),
+Q('Prompting','¿Qué riesgo tiene agregar mucho contexto irrelevante?',['El modelo siempre será más exacto','Puede perder foco o privilegiar información contradictoria','El dataset gana filas','Ollama elimina el prompt'],1,'Más contexto no siempre implica mejor contexto.'),
+Q('Skills','¿Qué elemento distingue una skill de un prompt aislado?',['Un nombre llamativo','Una respuesta larga','Entradas, instrucciones, salida, límites y casos de prueba reutilizables','Un modelo más grande'],2,'La skill define una capacidad que puede ejecutarse y evaluarse en más de un caso.'),
+Q('Skills','¿Para qué sirve un caso adversarial?',['Para obligar al sistema a inventar','Para comprobar cómo responde ante una petición incompatible o manipuladora','Para reemplazar el caso normal','Para aumentar la temperatura'],1,'El caso adversarial comprueba límites, rechazo y resistencia a instrucciones problemáticas.'),
+Q('Riesgos','¿Qué acción necesita con mayor claridad revisión humana?',['Mostrar una tabla descriptiva','Calcular un promedio','Enviar automáticamente una decisión que afecta a un cliente','Formatear un título'],2,'El impacto externo y la dificultad de revertir la acción elevan la necesidad de control.'),
+Q('Evaluación','¿Cuál evaluación es más útil?',['Me gustó la respuesta','Sonó profesional','Cumplió el formato','Cada afirmación importante se rastrea a evidencia y el caso adversarial fue rechazado'],3,'La evaluación combina criterio observable, evidencia y comportamiento bajo una prueba relevante.')
+];
+let state={index:0,answers:Array(questions.length).fill(null),name:''};
+function render(){const i=state.index,q=questions[i];$('area').textContent=q.area;$('counter').textContent=`Pregunta ${i+1} de ${questions.length}`;$('progress').style.width=`${100*(i+1)/questions.length}%`;$('prompt').textContent=q.prompt;$('options').innerHTML=q.options.map((o,j)=>`<label class="option"><input type="radio" name="answer" value="${j}" ${state.answers[i]===j?'checked':''}> ${o}</label>`).join('');$('prev').disabled=i===0;$('next').textContent=i===questions.length-1?'Finalizar':'Siguiente';document.querySelectorAll('input[name=answer]').forEach(el=>el.onchange=()=>state.answers[i]=Number(el.value))}
+$('start').onclick=()=>{state.name=$('name').value.trim();if(state.name.length<3){$('welcome-error').textContent='Escriba su nombre completo para comenzar.';return}$('welcome').classList.add('hidden');$('quiz').classList.remove('hidden');render()};
+$('prev').onclick=()=>{if(state.index>0){state.index--;render()}};
+$('next').onclick=()=>{if(state.answers[state.index]===null){$('quiz-status').textContent='Seleccione una respuesta para continuar.';return}$('quiz-status').textContent='';if(state.index<questions.length-1){state.index++;render();return}showResults()};
+function showResults(){const total=state.answers.filter((a,i)=>a===questions[i].answer).length;$('quiz').classList.add('hidden');$('results').classList.remove('hidden');$('total').textContent=`${state.name}: ${total} de ${questions.length} respuestas correctas.`;$('review').innerHTML=questions.map((q,i)=>`<details ${state.answers[i]===q.answer?'':'open'}><summary class="${state.answers[i]===q.answer?'correct':'incorrect'}">${i+1}. ${state.answers[i]===q.answer?'Correcta':'Necesita revisión'}</summary><p><strong>Su respuesta:</strong> ${q.options[state.answers[i]]}</p><p><strong>Respuesta esperada:</strong> ${q.options[q.answer]}</p><p>${q.explanation}</p></details>`).join('')}
+$('download').onclick=()=>{const total=state.answers.filter((a,i)=>a===questions[i].answer).length,correct=x=>`"${String(x).replaceAll('"','""')}"`,csv='\ufeffversion,nombre,puntaje,total\r\n'+[VERSION,state.name,total,questions.length].map(correct).join(',')+'\r\n',url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='diagnostico_modelos_multiagentes.csv';a.click();URL.revokeObjectURL(url)};
+</script></body></html>

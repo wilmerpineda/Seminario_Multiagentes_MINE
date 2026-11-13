@@ -5,3 +5,10 @@
 **/chroma_db/
 data/sesion5_uploaded_docs/
 artifacts/
+_site/
+exports/
+.quarto/
+.pytest_cache/
+
+/.quarto/
+**/*.quarto_ipynb

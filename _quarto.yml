@@ -1,0 +1,27 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - slides/semana-01/sesion-01-introduccion-agentes.qmd
+    - slides/semana-01/sesion-02-prompting-skills.qmd
+    - labs/semana-01-agentes.qmd
+    - labs/semana-01-skills.qmd
+    - notebooks/semana-01/index.qmd
+
+website:
+  title: "Modelos Multiagentes"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Inicio
+
+format:
+  html:
+    theme: cosmo
+    css: assets/styles/course.css
+    toc: true
+    lang: es
+
+execute:
+  freeze: auto

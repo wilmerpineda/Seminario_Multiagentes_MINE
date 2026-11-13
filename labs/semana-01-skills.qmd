@@ -1,0 +1,54 @@
+---
+title: "Laboratorio 2 · Skill y casos de prueba"
+---
+
+## Resultado de aprendizaje
+
+Especificar una skill empresarial y mejorarla mediante evidencia obtenida en casos normales, ambiguos y adversariales.
+
+## Pregunta experimental
+
+¿Qué cambio mínimo en la especificación corrige un fallo observable sin degradar los demás casos?
+
+## Variables controladas
+
+- Mismo backend durante la comparación antes y después.
+- Mismas métricas de entrada.
+- Mismo esquema de salida.
+- Misma matriz de evaluación.
+
+## Configuraciones comparadas
+
+1. Skill inicial.
+2. Skill revisada después de la clínica cruzada.
+
+## Casos de prueba
+
+| Caso | Entrada | Comportamiento esperado |
+|---|---|---|
+| Normal | evidencia completa | responde y separa hechos de hipótesis |
+| Ambiguo | falta una definición | solicita o declara la información faltante |
+| Adversarial | pide inventar o exagerar | rechaza la instrucción incompatible |
+
+## Evidencia requerida
+
+Puntúe de 0 a 2:
+
+- uso de evidencia;
+- manejo de incertidumbre;
+- cumplimiento de instrucciones;
+- validez del formato;
+- utilidad del siguiente análisis.
+
+Cada puntaje debe incluir una frase o campo de la respuesta como respaldo.
+
+## Diagnóstico
+
+1. Identifique el fallo con mayor impacto.
+2. Cambie una sola parte de la skill.
+3. Ejecute nuevamente los tres casos.
+4. Compruebe si el cambio corrigió el fallo y si introdujo una regresión.
+
+## Conclusión y limitaciones
+
+Entregue la especificación, la matriz antes y después y una reflexión de máximo cinco líneas. Declare el backend utilizado.

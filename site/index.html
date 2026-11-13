@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portal de las sesiones 1 y 2 del curso Modelos Multiagentes de la Universidad Externado de Colombia.">
+  <title>Modelos Multiagentes · Universidad Externado</title>
+  <link rel="icon" href="assets/brand/logo-externado.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Inicio del curso">
+      <img src="assets/brand/logo-externado.png" alt="Universidad Externado de Colombia">
+      <span><strong>Modelos Multiagentes</strong><small>Maestría en Inteligencia de Negocios</small></span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="#recorrido">Sesiones</a>
+      <a href="#metodo">Metodología</a>
+      <a href="#recursos">Recursos</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">Universidad Externado de Colombia · Semana 1</p>
+        <h1>Del prompt al<br><em>sistema auditable</em></h1>
+        <p class="lead">Dos sesiones para comprender cómo actúa un agente, diseñar instrucciones verificables y convertirlas en una skill empresarial que pueda probarse y mejorarse.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="diagnostico/semana-01.html">Comenzar diagnóstico <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="slides/semana-01/sesion-01-introduccion-agentes.html">Abrir sesión 1</a>
+        </div>
+        <ul class="facts" aria-label="Información del bloque">
+          <li><strong>2</strong><span>sesiones</span></li>
+          <li><strong>6 h</strong><span>de trabajo</span></li>
+          <li><strong>3</strong><span>casos de prueba</span></li>
+        </ul>
+      </div>
+      <div class="hero-visual" aria-label="Diagrama del ciclo de un agente">
+        <svg viewBox="0 0 620 580" role="img" aria-labelledby="network-title network-desc">
+          <title id="network-title">Ciclo de un agente inteligente</title>
+          <desc id="network-desc">Una red conecta objetivo, contexto, razonamiento, acción y evaluación.</desc>
+          <path class="orbit" d="M104 284C104 164 200 68 320 68s216 96 216 216-96 216-216 216S104 404 104 284Z"/>
+          <path class="connector" d="M206 176 314 282 432 175M314 282l112 117M314 282 196 401"/>
+          <g class="node n-main"><circle cx="314" cy="282" r="72"/><text x="314" y="276">AGENTE</text><text class="node-sub" x="314" y="301">observar · decidir</text></g>
+          <g class="node"><circle cx="206" cy="176" r="52"/><text x="206" y="181">OBJETIVO</text></g>
+          <g class="node"><circle cx="432" cy="175" r="52"/><text x="432" y="180">CONTEXTO</text></g>
+          <g class="node"><circle cx="196" cy="401" r="52"/><text x="196" y="406">ACCIÓN</text></g>
+          <g class="node"><circle cx="426" cy="399" r="52"/><text x="426" y="404">EVALUAR</text></g>
+          <circle class="spark s1" cx="88" cy="146" r="7"/><circle class="spark s2" cx="548" cy="350" r="10"/><circle class="spark s3" cx="350" cy="532" r="6"/>
+        </svg>
+        <p class="visual-note"><span></span> La autonomía sin evidencia no es inteligencia.</p>
+      </div>
+    </section>
+
+    <section class="section" id="recorrido">
+      <div class="section-heading">
+        <p class="eyebrow">Recorrido de aprendizaje</p>
+        <h2>Dos sesiones, una progresión</h2>
+        <p>Primero entendemos y observamos. Después especificamos, probamos y revisamos.</p>
+      </div>
+      <div class="session-switcher" role="tablist" aria-label="Sesiones del curso">
+        <button role="tab" aria-selected="true" aria-controls="panel-s1" id="tab-s1"><span>01</span> Agentes inteligentes</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-s2" id="tab-s2" tabindex="-1"><span>02</span> Prompting y skills</button>
+      </div>
+      <article class="session-panel" id="panel-s1" role="tabpanel" aria-labelledby="tab-s1">
+        <div><p class="session-kicker">Sesión 1 · 3 horas</p><h3>¿Qué convierte un modelo en agente?</h3><p>Comparamos chatbot, asistente y agente; analizamos el ciclo observar–decidir–actuar y construimos un primer analista que diferencia evidencia de explicación.</p><ul class="outcomes"><li>Reconocer componentes y límites de un agente.</li><li>Comparar tres instrucciones sobre la misma evidencia.</li><li>Diseñar un canvas de agente empresarial.</li></ul></div>
+        <div class="resource-stack"><a href="slides/semana-01/sesion-01-introduccion-agentes.html"><span>Presentación interactiva</span><b>HTML ↗</b></a><a href="materiales/sesion-01-introduccion-agentes.pdf"><span>Presentación para descargar</span><b>PDF ↓</b></a><a href="labs/semana-01-agentes.html"><span>Laboratorio: agentes y evidencia</span><b>Abrir ↗</b></a><a href="notebooks/semana-01/sesion_01_prompt_experiments.ipynb"><span>Notebook de experimentos</span><b>IPYNB ↓</b></a></div>
+      </article>
+      <article class="session-panel" id="panel-s2" role="tabpanel" aria-labelledby="tab-s2" hidden>
+        <div><p class="session-kicker">Sesión 2 · 3 horas</p><h3>De una buena instrucción a una skill comprobable</h3><p>Diseñamos prompts con propósito, contexto, restricciones y formato; después los convertimos en una especificación reutilizable y la sometemos a casos normales, ambiguos y adversariales.</p><ul class="outcomes"><li>Diseñar instrucciones evaluables y reproducibles.</li><li>Especificar una skill con contrato de entrada y salida.</li><li>Corregir fallos sin introducir regresiones.</li></ul></div>
+        <div class="resource-stack"><a href="slides/semana-01/sesion-02-prompting-skills.html"><span>Presentación interactiva</span><b>HTML ↗</b></a><a href="materiales/sesion-02-prompting-skills.pdf"><span>Presentación para descargar</span><b>PDF ↓</b></a><a href="labs/semana-01-skills.html"><span>Laboratorio: skill y pruebas</span><b>Abrir ↗</b></a><a href="notebooks/semana-01/sesion_02_prompting_skills.ipynb"><span>Notebook de prompting y skills</span><b>IPYNB ↓</b></a></div>
+      </article>
+    </section>
+
+    <section class="method" id="metodo">
+      <div class="section-heading light"><p class="eyebrow">Metodología del bloque</p><h2>Aprender haciendo visible el razonamiento</h2></div>
+      <ol class="method-grid"><li><span>01</span><h3>Predecir</h3><p>Anticipar qué hará el sistema antes de ejecutarlo.</p></li><li><span>02</span><h3>Observar</h3><p>Conservar evidencia de la respuesta, no solo impresiones.</p></li><li><span>03</span><h3>Comparar</h3><p>Usar los mismos casos y criterios para todas las versiones.</p></li><li><span>04</span><h3>Mejorar</h3><p>Cambiar una sola variable y comprobar si aparece una regresión.</p></li></ol>
+    </section>
+
+    <section class="section resources" id="recursos">
+      <div class="section-heading"><p class="eyebrow">Caja de herramientas</p><h2>Recursos para participar en clase</h2><p>Materiales públicos y sin soluciones modelo. Cada equipo conserva la evidencia de su propio proceso.</p></div>
+      <div class="resource-grid">
+        <a class="resource-card accent" href="diagnostico/semana-01.html"><span class="icon">?</span><p>Antes de empezar</p><h3>Diagnóstico interactivo</h3><small>10 preguntas · retroalimentación inmediata</small></a>
+        <a class="resource-card" href="extras/canvas-agente.md"><span class="icon">◇</span><p>Sesión 1</p><h3>Canvas de agente</h3><small>Objetivo, contexto, acciones, evidencia y riesgos</small></a>
+        <a class="resource-card" href="extras/plantilla-skill.md"><span class="icon">⌘</span><p>Sesión 2</p><h3>Plantilla de skill</h3><small>Contrato, restricciones y matriz de evaluación</small></a>
+        <a class="resource-card" href="notebooks/semana-01/index.html"><span class="icon">{ }</span><p>Práctica técnica</p><h3>Notebooks</h3><small>Backend offline predeterminado y Ollama opcional</small></a>
+      </div>
+    </section>
+    <section class="closing"><div><p class="eyebrow">Punto de partida</p><h2>Un agente útil no solo responde.<br>Puede explicar de dónde salió su respuesta.</h2></div><a class="button primary" href="diagnostico/semana-01.html">Iniciar el recorrido <span aria-hidden="true">→</span></a></section>
+  </main>
+  <footer><p>Universidad Externado de Colombia · Modelos Multiagentes</p><p>Material académico · Sesiones 1 y 2</p></footer>
+  <script src="site.js"></script>
+</body>
+</html>

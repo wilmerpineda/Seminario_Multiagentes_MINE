@@ -1,0 +1,277 @@
+---
+format:
+  revealjs:
+    theme: simple
+    css: ../../assets/styles/course.css
+    slide-number: true
+    title-slide: false
+    chalkboard: true
+    preview-links: auto
+---
+
+## Agentes inteligentes e IA autónoma {.title-slide}
+
+### Del modelo que responde al sistema que actúa
+
+**Modelos Multiagentes · Sesión 1**  
+Maestría en Inteligencia de Negocios
+
+## La pregunta de la sesión
+
+::: {.black-box}
+¿Qué debe observarse para afirmar que un sistema se comporta como agente y no solamente como un chatbot?
+:::
+
+## Resultado de aprendizaje
+
+Al terminar podrá:
+
+- distinguir chatbot, asistente y agente;
+- reconocer percepción, decisión, acción y retroalimentación;
+- comparar respuestas bajo tres diseños de prompt;
+- proponer un agente empresarial con evidencia y límites.
+
+## Ruta de trabajo
+
+| Bloque | Evidencia |
+|---|---|
+| Diagnóstico y conceptos | clasificación razonada |
+| Experimento de prompts | tabla comparativa |
+| Primer agente | respuesta respaldada por métricas |
+| Diseño en equipos | canvas y presentación de 90 segundos |
+
+Habrá un descanso de 15 minutos después del experimento de prompts.
+
+## Diagnóstico: sistema o agente
+
+Clasifique cada caso antes de discutirlo:
+
+1. Un bot responde preguntas frecuentes con un menú fijo.
+2. Un asistente resume un documento adjunto.
+3. Un sistema consulta ventas, detecta una anomalía y crea una alerta.
+4. Un modelo redacta un correo cuando alguien le entrega el texto.
+
+::: {.checkpoint}
+¿Qué acción o decisión cambia la clasificación?
+:::
+
+## Chatbot, asistente y agente
+
+| Sistema | Respuesta | Contexto | Herramientas | Decisión |
+|---|---|---|---|---|
+| Chatbot | conversación | limitado | no habitual | flujo previsto |
+| Asistente | ayuda solicitada | tarea y archivos | algunas | guiada por usuario |
+| Agente | objetivo y resultado | estado del entorno | sí | selecciona próximos pasos |
+
+Las categorías forman un continuo. La etiqueta importa menos que el comportamiento observable.
+
+## Definición operacional
+
+::: {.black-box}
+Un agente recibe información del entorno, conserva estado relevante, decide un siguiente paso y produce una acción que puede cambiar ese entorno.
+:::
+
+La autonomía no significa ausencia de límites. Un agente empresarial necesita permisos, criterios de parada y supervisión.
+
+## Ciclo de un agente
+
+<div class="network-flow"><span>Entorno</span><b>→</b><span>Percepción</span><b>→</b><span>Decisión</span><b>→</b><span>Acción</span></div>
+
+La acción genera nueva información y el ciclo vuelve a comenzar.
+
+::: {.checkpoint}
+¿Dónde ubicaría una consulta SQL? ¿Dónde ubicaría un correo enviado?
+:::
+
+## Papel del modelo de lenguaje
+
+El modelo puede:
+
+- interpretar instrucciones y evidencia textual;
+- proponer decisiones bajo un contexto;
+- producir una salida con formato definido.
+
+El sistema que lo rodea aporta datos, herramientas, memoria, permisos y reglas de ejecución.
+
+## Modelo y agente
+
+```text
+Modelo de lenguaje = transforma mensajes en una respuesta
+
+Agente = modelo + estado + herramientas + política de ejecución
+```
+
+::: {.evidence}
+Una respuesta convincente no demuestra que el sistema consultó datos, ejecutó una acción o verificó el resultado.
+:::
+
+## Componentes auditables
+
+| Componente | Pregunta de auditoría |
+|---|---|
+| Objetivo | ¿Qué resultado debe producir? |
+| Contexto | ¿Qué evidencia puede usar? |
+| Estado | ¿Qué debe recordar durante la tarea? |
+| Herramientas | ¿Qué acciones tiene autorizadas? |
+| Política | ¿Cómo elige y detiene los pasos? |
+| Evaluación | ¿Cómo sabemos si cumplió? |
+
+## Caso de experimentación
+
+Una empresa compara dos experiencias de activación:
+
+- **MLD:** tasa de activación de 23,37 %;
+- **Journey:** tasa de activación de 25,33 %.
+
+La pregunta empresarial es: **¿qué evidencia podría explicar la diferencia?**
+
+Los porcentajes describen una diferencia. Todavía no establecen su causa.
+
+## Métrica principal
+
+$$
+\text{Activation Rate}=\frac{\text{usuarios activados}}{\text{usuarios observados}}
+$$
+
+::: {.checkpoint}
+¿Qué información falta para juzgar si la diferencia es importante y comparable?
+:::
+
+## Datos disponibles
+
+| Variable | Significado |
+|---|---|
+| `Activo` | indicador de activación |
+| `Experimento` | MLD o Journey |
+| `Segmento` | tipo de relación con el producto |
+| `Flujo` | recorrido de activación |
+| `SO` | sistema operativo |
+| `Bateria` | nivel registrado de batería |
+
+El dataset contiene valores faltantes y categorías inconsistentes. Esa calidad también forma parte del análisis.
+
+## Experimento 1: instrucción ambigua
+
+```text
+Analiza este dataset.
+```
+
+Antes de ejecutar, prediga:
+
+- qué decisión intentará apoyar el modelo;
+- qué evidencia utilizará;
+- qué información podría inventar o asumir.
+
+## Experimento 2: contexto
+
+```text
+Comparamos MLD y Journey en un experimento de activación.
+Journey presenta una tasa agregada mayor.
+Explica posibles razones y separa hechos de hipótesis.
+```
+
+::: {.checkpoint}
+¿El contexto adicional corrige la falta de una tarea verificable?
+:::
+
+## Experimento 3: instrucción estructurada
+
+```text
+Rol: analista de experimentación.
+Tarea: identifica hallazgos, hipótesis y análisis siguientes.
+Evidencia: usa solo las métricas entregadas.
+Restricciones: no afirmes causalidad ni inventes resultados.
+Salida: tres secciones breves en Markdown.
+```
+
+La estructura reduce ambigüedad, pero no garantiza una respuesta correcta.
+
+## Comparación de respuestas
+
+| Criterio | Pregunta |
+|---|---|
+| Evidencia | ¿Cada afirmación se apoya en datos disponibles? |
+| Incertidumbre | ¿Distingue observación, hipótesis y conclusión? |
+| Utilidad | ¿Propone un siguiente análisis realizable? |
+| Formato | ¿Respeta la estructura solicitada? |
+
+Puntúe cada criterio de 0 a 2 y conserve una frase como evidencia.
+
+## Descanso
+
+### 15 minutos
+
+Al regresar construiremos el primer agente analista y revisaremos qué añade el sistema alrededor del modelo.
+
+## Primer agente analista
+
+```text
+Dataset
+  ↓
+Métricas descriptivas
+  ↓
+Prompt con evidencia
+  ↓
+Modelo local
+  ↓
+Respuesta estructurada
+```
+
+Python calcula las métricas. El modelo interpreta el contexto y comunica hallazgos, hipótesis y siguientes análisis.
+
+## Evidencia frente a explicación
+
+::: {.evidence}
+Hecho: Journey tiene la mayor tasa agregada en los datos entregados.
+:::
+
+::: {.checkpoint}
+Hipótesis: la composición de segmentos contribuye a la diferencia.
+:::
+
+La hipótesis requiere comparar tratamientos dentro de segmentos y cuantificar incertidumbre.
+
+## Riesgos tempranos
+
+- Confundir una asociación agregada con causalidad.
+- Entregar al modelo datos o instrucciones insuficientes.
+- Aceptar cifras que el sistema no calculó.
+- Ejecutar acciones sin permisos ni revisión.
+- Evaluar una respuesta por fluidez en lugar de evidencia.
+
+## Canvas de agente empresarial
+
+Cada equipo define:
+
+| Decisión | Diseño |
+|---|---|
+| Usuario y objetivo | decisión que necesita apoyar |
+| Entradas | datos y contexto autorizados |
+| Acción | resultado que puede producir |
+| Límites | acción prohibida o revisión humana |
+| Evidencia | prueba de que cumplió |
+
+## Presentación de 90 segundos
+
+Cada equipo mostrará:
+
+1. la decisión empresarial;
+2. una acción del agente;
+3. la evidencia que permitiría confiar en esa acción;
+4. un límite que requiere supervisión.
+
+El canvas y la comparación de prompts se entregan en Classroom.
+
+## Salida de clase
+
+Responda en tres líneas:
+
+1. ¿Qué convierte un modelo en parte de un agente?
+2. ¿Qué evidencia mejoró al estructurar el prompt?
+3. ¿Qué afirmación del agente todavía no puede verificarse?
+
+## Próxima sesión
+
+### Prompt engineering y diseño de skills
+
+Convertiremos una instrucción útil en una capacidad reutilizable, con ejemplos, casos adversariales y criterios de evaluación.

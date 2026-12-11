@@ -2,10 +2,10 @@
 
 ## De un demo RAG a un chatbot documental
 
-En la sesion 4 construimos un asistente RAG con documentos internos simulados de
-NovaRetail. La idea central fue entender que un agente empresarial no deberia
-responder solo desde conocimiento general: debe recuperar evidencia y usarla para
-generar una respuesta trazable.
+En la sesión 4 distinguimos referencias empaquetadas de recuperación dinámica.
+Ahora construiremos un asistente RAG con documentos internos simulados de
+NovaRetail: cargar documentos, recuperar fragmentos relevantes y evaluar si la
+respuesta está sustentada.
 
 En esta sesion llevamos esa arquitectura a un escenario mas cercano a un sistema
 real: un chatbot que puede cargar documentos PDF, crear una base vectorial local,

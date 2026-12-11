@@ -1,0 +1,38 @@
+---
+title: "Laboratorio 3 · Skill de regresión"
+---
+
+## Resultado
+
+Construir desde cero una skill que compare modelos de regresión y demuestre reutilización en tres datasets públicos.
+
+## Parte 1 · Contrato
+
+Defina nombre, descripción, activadores, entradas, salidas, condiciones de parada y cuatro casos de prueba. La descripción debe evitar activarse ante clasificación o inferencia causal.
+
+## Parte 2 · Construcción
+
+1. Cree `SKILL.md`.
+2. Vincule el script `train_regression.py` y la referencia de datasets.
+3. Ejecute Auto MPG con target `mpg` y exclusión de `car_name`.
+4. Ejecute Concrete Strength con target `strength`.
+5. Ejecute Bike Sharing con partición temporal y exclusión de `instant`, `casual` y `registered`.
+
+## Parte 3 · Clínica cruzada
+
+Otro equipo debe probar:
+
+- un caso directo;
+- un target inexistente;
+- una solicitud de clasificación;
+- Bike Sharing sin excluir columnas con fuga.
+
+Registre el fallo de mayor impacto, cambie una sola parte de la skill y repita los casos.
+
+## Entrega
+
+- carpeta completa de la skill;
+- tres `regression-report.json`;
+- tres model cards;
+- matriz antes/después;
+- reflexión de máximo cinco líneas sobre reutilización y límites.

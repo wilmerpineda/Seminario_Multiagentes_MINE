@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import platform
-import subprocess
+import json
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 
@@ -21,18 +23,21 @@ def main() -> None:
     data_path = root / "data" / "data_activations.csv"
     agent = ExperimentAnalystAgent(backend=OfflineBackend())
     response = agent.analyze("Prueba de entorno", "Separa hechos de hipótesis.", str(data_path))
+    ollama_models: list[str] = []
     try:
-        ollama_status = subprocess.run(
-            ["ollama", "list"], capture_output=True, text=True, check=False
-        ).returncode
-    except FileNotFoundError:
-        ollama_status = 127
+        with urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=3) as http_response:
+            payload = json.load(http_response)
+            ollama_models = [model["name"] for model in payload.get("models", [])]
+    except (OSError, urllib.error.URLError, json.JSONDecodeError):
+        pass
 
     print(f"Python: {platform.python_version()}")
     print(f"Pandas: {pd.__version__}")
     print(f"Pydantic: {pydantic.__version__}")
     print(f"Backend offline: {len(response.content)} caracteres")
-    print(f"Ollama disponible: {'sí' if ollama_status == 0 else 'no'}")
+    print(f"Ollama disponible: {'sí' if ollama_models else 'no'}")
+    print(f"Modelos Ollama: {', '.join(ollama_models) if ollama_models else 'ninguno visible'}")
+    print(f"Qwen para la sesión 4: {'listo' if 'qwen3:1.7b' in ollama_models else 'no disponible'}")
 
 
 if __name__ == "__main__":

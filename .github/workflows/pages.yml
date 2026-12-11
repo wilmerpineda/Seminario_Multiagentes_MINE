@@ -7,7 +7,7 @@ on:
     paths:
       - "release.json"
       - "slides/**"
-      - "notebooks/semana-01/**"
+      - "notebooks/**"
       - "labs/**"
       - "extras/**"
       - "diagnostico/**"
@@ -15,6 +15,11 @@ on:
       - "site/**"
       - "output/pdf/**"
       - "scripts/build_release_site.py"
+      - "scripts/validate_release.py"
+      - ".agents/skills/**"
+      - "data/session3/**"
+      - "book/**"
+      - "classroom/**"
 
 permissions:
   contents: read

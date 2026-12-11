@@ -22,6 +22,28 @@
         {"label": "Canvas de agente empresarial", "path": "extras/canvas-agente.md"},
         {"label": "Plantilla de skill", "path": "extras/plantilla-skill.md"}
       ]
+    },
+    {
+      "week": 2,
+      "title": "Skills analíticas y metaskills con Qwen local",
+      "release_date": "2026-12-11",
+      "status": "released",
+      "slides": [
+        {"session": 3, "label": "Sesión 3 · De herramientas a una skill de regresión", "path": "slides/semana-02/sesion-03-herramientas-skill-regresion.qmd"},
+        {"session": 4, "label": "Sesión 4 · Metaskills con Qwen local", "path": "slides/semana-02/sesion-04-metaskills-qwen.qmd"}
+      ],
+      "notebook": "notebooks/semana-02/index.qmd",
+      "lab": [
+        {"label": "Laboratorio 3 · Skill de regresión", "path": "labs/semana-02-regression-skill.qmd"},
+        {"label": "Laboratorio 4 · Metaskill con Qwen", "path": "labs/semana-02-metaskill.qmd"}
+      ],
+      "extras": [
+        {"label": "Matriz de evaluación de la Semana 2", "path": "extras/semana-02-matriz-evaluacion.md"},
+        {"label": "Skill regression-modeler", "path": "extras/semana-02/regression-modeler.zip"},
+        {"label": "Metaskill qwen-skill-builder", "path": "extras/semana-02/qwen-skill-builder.zip"},
+        {"label": "Datasets de regresión", "path": "extras/semana-02/regression-datasets.zip"},
+        {"label": "Fuentes y licencias de los datos", "path": "data/session3/regression/SOURCES.md"}
+      ]
     }
   ]
 }

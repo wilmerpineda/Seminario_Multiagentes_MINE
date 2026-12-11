@@ -1,0 +1,38 @@
+---
+title: "Laboratorio 4 · Metaskill con Qwen"
+---
+
+## Resultado
+
+Construir una metaskill que use Qwen para proponer otra skill y que mantenga bajo control la escritura de archivos.
+
+## Brief mínimo
+
+Complete un JSON con nombre, objetivo, activadores, entradas, salidas, restricciones y al menos tres casos de prueba.
+
+## Ejecución
+
+```powershell
+python .agents/skills/qwen-skill-builder/scripts/build_skill.py `
+  --brief classroom/skill-brief.json `
+  --output-root generated-skills `
+  --model qwen3:1.7b
+```
+
+Si Ollama no está disponible, repita con `--fixture` y marque explícitamente que no está evaluando calidad generativa.
+
+## Revisión
+
+1. Compruebe nombre, descripción e instrucciones.
+2. Identifique un supuesto no declarado.
+3. Confirme que no hay código ejecutable generado.
+4. Pruebe activación directa, indirecta, incompleta y negativa.
+5. Realice un cambio mínimo y documente el efecto.
+
+## Entrega
+
+- brief original;
+- skill generada;
+- reporte de validación;
+- versión revisada;
+- matriz de evaluación con evidencia textual.

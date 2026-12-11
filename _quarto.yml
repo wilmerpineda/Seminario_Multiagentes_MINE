@@ -8,6 +8,12 @@ project:
     - labs/semana-01-agentes.qmd
     - labs/semana-01-skills.qmd
     - notebooks/semana-01/index.qmd
+    - slides/semana-02/sesion-03-herramientas-skill-regresion.qmd
+    - slides/semana-02/sesion-04-metaskills-qwen.qmd
+    - labs/semana-02-regression-skill.qmd
+    - labs/semana-02-metaskill.qmd
+    - notebooks/semana-02/index.qmd
+    - "!.tmp-*/"
 
 website:
   title: "Modelos Multiagentes"

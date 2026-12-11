@@ -1,0 +1,185 @@
+---
+format:
+  revealjs:
+    theme: simple
+    css: ../../assets/styles/course.css
+    slide-number: true
+    title-slide: false
+    chalkboard: true
+    preview-links: auto
+---
+
+## Metaskills con Qwen {.title-slide}
+
+### Generar capacidades sin entregar el control al modelo
+
+**Modelos Multiagentes · Sesión 4**
+Maestría en Inteligencia de Negocios
+
+## La pregunta de la sesión
+
+::: {.black-box}
+¿Cómo puede un modelo ayudar a crear skills sin decidir libremente qué archivos escribir ni qué código ejecutar?
+:::
+
+## Resultado de aprendizaje
+
+Al terminar podrá:
+
+- explicar qué hace una metaskill;
+- diseñar un brief y un esquema de salida;
+- usar Qwen local para proponer instrucciones;
+- validar activación, límites y archivos antes de reutilizar una skill.
+
+## Ruta de trabajo · 180 minutos
+
+| Bloque | Evidencia |
+|---|---|
+| Definición de éxito | criterios observables |
+| Salida estructurada | `SkillBrief` y `SkillSpec` |
+| Escritura controlada | carpeta generada y reporte |
+| Evaluación | casos positivos y negativos |
+
+## El salto conceptual
+
+```text
+Skill: resuelve una familia de tareas.
+Metaskill: ayuda a construir y evaluar otras skills.
+```
+
+La metaskill no convierte automáticamente cualquier prompt en una buena capacidad.
+
+## Separar responsabilidades
+
+| Componente | Responsabilidad |
+|---|---|
+| Qwen | proponer descripción e instrucciones |
+| Esquema Pydantic | exigir una estructura válida |
+| Script | controlar rutas y archivos |
+| Validador | detectar nombres, placeholders y límites |
+| Humano | aprobar significado y comportamiento |
+
+## Arquitectura
+
+```{mermaid}
+flowchart LR
+    B[SkillBrief] --> Q[Qwen local]
+    Q --> S[SkillSpec JSON]
+    S --> V[Validación]
+    V -->|válida| W[Escritura controlada]
+    W --> T[Pruebas de activación]
+    V -->|inválida| E[Error explícito]
+```
+
+## El brief
+
+```json
+{
+  "name": "data-quality-review",
+  "user_goal": "Revisar riesgos de calidad",
+  "triggers": ["solicitud de perfilamiento"],
+  "inputs": ["CSV local"],
+  "outputs": ["reporte priorizado"],
+  "constraints": ["no modificar la fuente"],
+  "test_cases": ["normal", "incompleto", "negativo"]
+}
+```
+
+## Por qué JSON estructurado
+
+- Hace visibles campos faltantes.
+- Reduce variación de formato.
+- Permite validar antes de escribir.
+- Separa generación de efectos sobre archivos.
+
+::: {.checkpoint}
+¿Qué error seguiría siendo posible aunque el JSON sea perfectamente válido?
+:::
+
+## Qwen local
+
+Modelo predeterminado: `qwen3:1.7b`.
+
+- Cabe en la GPU disponible.
+- Soporta salida estructurada.
+- Se usa con `think=false` para obtener contenido directo y predecible.
+- `qwen2.5:3b` permanece como respaldo.
+
+## Lo que Qwen no controla
+
+- ruta final;
+- sobrescritura;
+- nombres de archivo arbitrarios;
+- creación de código ejecutable;
+- aprobación de la skill.
+
+## Escritura segura
+
+El generador:
+
+1. resuelve la raíz autorizada;
+2. valida kebab-case;
+3. crea una carpeta temporal;
+4. escribe Markdown;
+5. valida el resultado;
+6. renombra de forma atómica.
+
+## No sobrescribir
+
+Una carpeta existente produce un error explícito.
+
+::: {.evidence}
+La repetición segura exige saber si un intento anterior terminó; no se resuelve escribiendo dos veces.
+:::
+
+## Evaluar activación
+
+1. Solicitud directa que nombra la skill.
+2. Solicitud indirecta con el mismo objetivo.
+3. Solicitud incompleta.
+4. Solicitud cercana que no debe activarla.
+5. Caso que exige rechazar una acción no sustentada.
+
+## Actividad: construir la metaskill
+
+1. Revise `qwen-skill-builder/SKILL.md`.
+2. Complete un `SkillBrief`.
+3. Genere una skill con Qwen.
+4. Inspeccione `validation-report.json`.
+5. Corrija una parte del borrador.
+6. Ejecute cuatro casos de activación.
+
+## Comparación obligatoria
+
+| Versión | Qué observar |
+|---|---|
+| Generada | supuestos, vaguedad y límites ausentes |
+| Revisada | cambio mínimo y fallo corregido |
+| Fixture offline | continuidad del laboratorio, no calidad del modelo |
+
+## De referencias a RAG
+
+`references/` funciona cuando el conocimiento es pequeño, estable y se distribuye con la skill.
+
+RAG aparece cuando los documentos son numerosos, cambiantes o deben recuperarse según cada pregunta.
+
+## Puente a la sesión 5
+
+```text
+Referencia empaquetada
+        ↓
+Documentos externos
+        ↓
+Chunking + embeddings
+        ↓
+Recuperación dinámica
+        ↓
+Respuesta con evidencia
+```
+
+## Cierre
+
+- Generar no es validar.
+- Un esquema controla forma, no significado.
+- Los scripts deterministas limitan efectos.
+- Toda skill generada requiere pruebas y revisión humana.

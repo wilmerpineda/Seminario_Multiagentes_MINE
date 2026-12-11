@@ -1,0 +1,10 @@
+---
+title: "Semana 2 · Skills ejecutables y metaskills"
+---
+
+## Notebooks
+
+- [Sesión 3 · Skill de regresión](sesion_03_regression_skill.ipynb)
+- [Sesión 4 · Metaskill con Qwen](sesion_04_qwen_metaskill.ipynb)
+
+Los notebooks no contienen resultados guardados. Ejecútelos desde la raíz del repositorio después de verificar el ambiente con `python scripts/check_env.py`.

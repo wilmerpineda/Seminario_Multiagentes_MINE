@@ -9,6 +9,7 @@ _site/
 exports/
 .quarto/
 .pytest_cache/
+.tmp-*/
 
 /.quarto/
 **/*.quarto_ipynb

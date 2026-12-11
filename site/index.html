@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portal de las sesiones 1 y 2 del curso Modelos Multiagentes de la Universidad Externado de Colombia.">
+  <meta name="description" content="Portal de las sesiones 1 a 4 del curso Modelos Multiagentes de la Universidad Externado de Colombia.">
   <title>Modelos Multiagentes · Universidad Externado</title>
   <link rel="icon" href="assets/brand/logo-externado.png">
   <link rel="stylesheet" href="site.css">
@@ -25,17 +25,17 @@
   <main id="contenido">
     <section class="hero" id="inicio">
       <div class="hero-copy">
-        <p class="eyebrow">Universidad Externado de Colombia · Semana 1</p>
-        <h1>Del prompt al<br><em>sistema auditable</em></h1>
-        <p class="lead">Dos sesiones para comprender cómo actúa un agente, diseñar instrucciones verificables y convertirlas en una skill empresarial que pueda probarse y mejorarse.</p>
+        <p class="eyebrow">Universidad Externado de Colombia · Semanas 1 y 2</p>
+        <h1>Del prompt a la<br><em>capacidad reusable</em></h1>
+        <p class="lead">Cuatro sesiones para comprender cómo actúa un agente, convertir instrucciones y herramientas en skills verificables y construir una metaskill con Qwen local.</p>
         <div class="hero-actions">
           <a class="button primary" href="diagnostico/semana-01.html">Comenzar diagnóstico <span aria-hidden="true">→</span></a>
           <a class="button secondary" href="slides/semana-01/sesion-01-introduccion-agentes.html">Abrir sesión 1</a>
         </div>
         <ul class="facts" aria-label="Información del bloque">
-          <li><strong>2</strong><span>sesiones</span></li>
-          <li><strong>6 h</strong><span>de trabajo</span></li>
-          <li><strong>3</strong><span>casos de prueba</span></li>
+          <li><strong>4</strong><span>sesiones</span></li>
+          <li><strong>12 h</strong><span>de trabajo</span></li>
+          <li><strong>2</strong><span>skills construidas</span></li>
         </ul>
       </div>
       <div class="hero-visual" aria-label="Diagrama del ciclo de un agente">
@@ -58,12 +58,14 @@
     <section class="section" id="recorrido">
       <div class="section-heading">
         <p class="eyebrow">Recorrido de aprendizaje</p>
-        <h2>Dos sesiones, una progresión</h2>
-        <p>Primero entendemos y observamos. Después especificamos, probamos y revisamos.</p>
+        <h2>Cuatro sesiones, una progresión</h2>
+        <p>Entendemos el agente, especificamos su comportamiento, construimos una capacidad analítica y finalmente automatizamos la autoría de nuevas skills.</p>
       </div>
       <div class="session-switcher" role="tablist" aria-label="Sesiones del curso">
         <button role="tab" aria-selected="true" aria-controls="panel-s1" id="tab-s1"><span>01</span> Agentes inteligentes</button>
         <button role="tab" aria-selected="false" aria-controls="panel-s2" id="tab-s2" tabindex="-1"><span>02</span> Prompting y skills</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-s3" id="tab-s3" tabindex="-1"><span>03</span> Skill de regresión</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-s4" id="tab-s4" tabindex="-1"><span>04</span> Metaskills y Qwen</button>
       </div>
       <article class="session-panel" id="panel-s1" role="tabpanel" aria-labelledby="tab-s1">
         <div><p class="session-kicker">Sesión 1 · 3 horas</p><h3>¿Qué convierte un modelo en agente?</h3><p>Comparamos chatbot, asistente y agente; analizamos el ciclo observar–decidir–actuar y construimos un primer analista que diferencia evidencia de explicación.</p><ul class="outcomes"><li>Reconocer componentes y límites de un agente.</li><li>Comparar tres instrucciones sobre la misma evidencia.</li><li>Diseñar un canvas de agente empresarial.</li></ul></div>
@@ -72,6 +74,14 @@
       <article class="session-panel" id="panel-s2" role="tabpanel" aria-labelledby="tab-s2" hidden>
         <div><p class="session-kicker">Sesión 2 · 3 horas</p><h3>De una buena instrucción a una skill comprobable</h3><p>Diseñamos prompts con propósito, contexto, restricciones y formato; después los convertimos en una especificación reutilizable y la sometemos a casos normales, ambiguos y adversariales.</p><ul class="outcomes"><li>Diseñar instrucciones evaluables y reproducibles.</li><li>Especificar una skill con contrato de entrada y salida.</li><li>Corregir fallos sin introducir regresiones.</li></ul></div>
         <div class="resource-stack"><a href="slides/semana-01/sesion-02-prompting-skills.html"><span>Presentación interactiva</span><b>HTML ↗</b></a><a href="materiales/sesion-02-prompting-skills.pdf"><span>Presentación para descargar</span><b>PDF ↓</b></a><a href="labs/semana-01-skills.html"><span>Laboratorio: skill y pruebas</span><b>Abrir ↗</b></a><a href="notebooks/semana-01/sesion_02_prompting_skills.ipynb"><span>Notebook de prompting y skills</span><b>IPYNB ↓</b></a></div>
+      </article>
+      <article class="session-panel" id="panel-s3" role="tabpanel" aria-labelledby="tab-s3" hidden>
+        <div><p class="session-kicker">Sesión 3 · 3 horas</p><h3>De herramientas a una skill analítica reproducible</h3><p>Construimos una skill de regresión desde cero y la probamos con Auto MPG, Concrete Strength y Bike Sharing. El pipeline compara baseline, Ridge y Random Forest sin perder de vista fuga, temporalidad y evidencia.</p><ul class="outcomes"><li>Diseñar el contrato y la estructura de una skill.</li><li>Comparar modelos con MAE, RMSE y R².</li><li>Entregar un reporte y una model card reproducibles.</li></ul></div>
+        <div class="resource-stack"><a href="slides/semana-02/sesion-03-herramientas-skill-regresion.html"><span>Presentación interactiva</span><b>HTML ↗</b></a><a href="labs/semana-02-regression-skill.html"><span>Laboratorio: skill de regresión</span><b>Abrir ↗</b></a><a href="notebooks/semana-02/sesion_03_regression_skill.ipynb"><span>Notebook de regresión</span><b>IPYNB ↓</b></a><a href="extras/semana-02/regression-modeler.zip"><span>Descargar regression-modeler</span><b>ZIP ↓</b></a></div>
+      </article>
+      <article class="session-panel" id="panel-s4" role="tabpanel" aria-labelledby="tab-s4" hidden>
+        <div><p class="session-kicker">Sesión 4 · 3 horas</p><h3>Una skill que construye skills con Qwen local</h3><p>Diseñamos un brief tipado, solicitamos salida estructurada a Qwen mediante Ollama y aplicamos controles deterministas antes de escribir una nueva skill. Cerramos con el puente entre referencias empaquetadas y RAG.</p><ul class="outcomes"><li>Construir y validar una metaskill.</li><li>Integrar Qwen local con salida estructurada.</li><li>Separar generación probabilística de controles de seguridad.</li></ul></div>
+        <div class="resource-stack"><a href="slides/semana-02/sesion-04-metaskills-qwen.html"><span>Presentación interactiva</span><b>HTML ↗</b></a><a href="labs/semana-02-metaskill.html"><span>Laboratorio: metaskill con Qwen</span><b>Abrir ↗</b></a><a href="notebooks/semana-02/sesion_04_qwen_metaskill.ipynb"><span>Notebook de la metaskill</span><b>IPYNB ↓</b></a><a href="extras/semana-02/qwen-skill-builder.zip"><span>Descargar qwen-skill-builder</span><b>ZIP ↓</b></a></div>
       </article>
     </section>
 
@@ -87,11 +97,15 @@
         <a class="resource-card" href="extras/canvas-agente.md"><span class="icon">◇</span><p>Sesión 1</p><h3>Canvas de agente</h3><small>Objetivo, contexto, acciones, evidencia y riesgos</small></a>
         <a class="resource-card" href="extras/plantilla-skill.md"><span class="icon">⌘</span><p>Sesión 2</p><h3>Plantilla de skill</h3><small>Contrato, restricciones y matriz de evaluación</small></a>
         <a class="resource-card" href="notebooks/semana-01/index.html"><span class="icon">{ }</span><p>Práctica técnica</p><h3>Notebooks</h3><small>Backend offline predeterminado y Ollama opcional</small></a>
+        <a class="resource-card" href="extras/semana-02/regression-datasets.zip"><span class="icon">Σ</span><p>Sesión 3</p><h3>Datasets de regresión</h3><small>Auto MPG, Concrete Strength y Bike Sharing</small></a>
+        <a class="resource-card" href="extras/semana-02/qwen-skill-builder.zip"><span class="icon">Q</span><p>Sesión 4</p><h3>Metaskill con Qwen</h3><small>Generación estructurada, validación y escritura segura</small></a>
+        <a class="resource-card" href="extras/semana-02-matriz-evaluacion.md"><span class="icon">✓</span><p>Semana 2</p><h3>Matriz de evaluación</h3><small>Criterios compartidos para revisar las dos skills</small></a>
+        <a class="resource-card" href="notebooks/semana-02/index.html"><span class="icon">{ }</span><p>Práctica técnica</p><h3>Notebooks Semana 2</h3><small>Regresión reproducible y Qwen local con modo fixture</small></a>
       </div>
     </section>
     <section class="closing"><div><p class="eyebrow">Punto de partida</p><h2>Un agente útil no solo responde.<br>Puede explicar de dónde salió su respuesta.</h2></div><a class="button primary" href="diagnostico/semana-01.html">Iniciar el recorrido <span aria-hidden="true">→</span></a></section>
   </main>
-  <footer><p>Universidad Externado de Colombia · Modelos Multiagentes</p><p>Material académico · Sesiones 1 y 2</p></footer>
+  <footer><p>Universidad Externado de Colombia · Modelos Multiagentes</p><p>Material académico · Sesiones 1 a 4</p></footer>
   <script src="site.js"></script>
 </body>
 </html>

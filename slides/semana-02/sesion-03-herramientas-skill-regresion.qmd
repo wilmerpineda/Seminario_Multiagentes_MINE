@@ -1,0 +1,203 @@
+---
+format:
+  revealjs:
+    theme: simple
+    css: ../../assets/styles/course.css
+    slide-number: true
+    title-slide: false
+    chalkboard: true
+    preview-links: auto
+---
+
+## De herramientas a una skill de regresión {.title-slide}
+
+### Una capacidad analítica reutilizable y comprobable
+
+**Modelos Multiagentes · Sesión 3**
+Maestría en Inteligencia de Negocios
+
+## La pregunta de la sesión
+
+::: {.black-box}
+¿Cómo convertimos código analítico en una capacidad que un agente pueda descubrir, ejecutar y evaluar de forma consistente?
+:::
+
+## Resultado de aprendizaje
+
+Al terminar podrá:
+
+- distinguir herramienta, agente y skill;
+- construir una skill desde una carpeta vacía;
+- encapsular un pipeline de regresión reproducible;
+- evaluar la misma capacidad con datasets diferentes.
+
+## Ruta de trabajo · 180 minutos
+
+| Bloque | Evidencia |
+|---|---|
+| Herramientas y contratos | mapa de responsabilidades |
+| Anatomía de una skill | `SKILL.md` mínimo |
+| Pipeline de regresión | reporte JSON y model card |
+| Clínica cruzada | matriz de casos y corrección |
+
+Habrá un descanso de 15 minutos antes de la construcción en equipos.
+
+## De la sesión 2 a la sesión 3
+
+```text
+Sesión 2: especificar comportamiento
+Sesión 3: conectar ese comportamiento con ejecución determinista
+```
+
+Una buena instrucción no calcula métricas por sí sola. Una herramienta no decide cuándo debe usarse. La skill conecta ambas capas.
+
+## Cuatro piezas distintas
+
+| Pieza | Responsabilidad |
+|---|---|
+| Prompt | expresar una tarea concreta |
+| Herramienta | ejecutar una operación acotada |
+| Agente | elegir pasos y coordinar resultados |
+| Skill | enseñar un workflow reutilizable y sus límites |
+
+## Tool calling
+
+```{mermaid}
+flowchart LR
+    U[Solicitud] --> A[Agente]
+    A -->|argumentos| T[Herramienta]
+    T -->|resultado estructurado| A
+    A --> R[Respuesta]
+```
+
+::: {.checkpoint}
+¿Qué parte debe ser probabilística y qué parte conviene mantener determinista?
+:::
+
+## Una skill real
+
+```text
+regression-modeler/
+├── SKILL.md
+├── scripts/
+│   └── train_regression.py
+└── references/
+    └── datasets.md
+```
+
+`SKILL.md` es obligatorio. Los demás recursos aparecen solo cuando resuelven una necesidad concreta.
+
+## Descubrimiento progresivo
+
+1. El agente conoce nombre y descripción.
+2. Si la solicitud coincide, lee `SKILL.md`.
+3. Solo entonces consulta referencias o ejecuta scripts.
+
+::: {.evidence}
+La descripción es parte del contrato de activación, no un texto publicitario.
+:::
+
+## El caso: regresión reutilizable
+
+La skill debe recibir:
+
+- CSV local;
+- variable objetivo continua;
+- columnas excluidas;
+- estrategia de partición;
+- directorio de salida.
+
+Debe devolver métricas comparables y limitaciones, no una promesa de producción.
+
+## Pipeline controlado
+
+```{mermaid}
+flowchart LR
+    D[CSV] --> V[Validación]
+    V --> P[Preprocesamiento]
+    P --> C[Validación cruzada]
+    C --> M[Modelo elegido]
+    M --> E[Prueba retenida]
+    E --> O[JSON + model card]
+```
+
+## Modelos comparados
+
+| Modelo | Papel |
+|---|---|
+| Mediana | baseline mínimo |
+| Ridge | relación lineal regularizada |
+| Random forest | relaciones no lineales |
+
+El ganador se elige por MAE de validación cruzada, nunca por el conjunto de prueba.
+
+## Tres métricas
+
+- **MAE:** error absoluto en unidades del target.
+- **RMSE:** penaliza errores grandes.
+- **R²:** proporción de variabilidad explicada frente a una referencia.
+
+::: {.checkpoint}
+¿Por qué una sola métrica no basta para decidir si un modelo es útil?
+:::
+
+## Dataset 1: Auto MPG
+
+- Target: `mpg`.
+- Valor faltante: `horsepower`.
+- Identificador: `car_name`.
+- Pregunta: ¿la skill detecta datos que requieren tratamiento?
+
+## Dataset 2: Concrete strength
+
+- Target: `strength`.
+- Predictores numéricos.
+- Relación no lineal.
+- Pregunta: ¿un modelo más flexible supera a la relación lineal?
+
+## Dataset 3: Bike sharing
+
+- Target: `cnt`.
+- Orden temporal: `dteday`.
+- Fuga: `casual + registered = cnt`.
+- Pregunta: ¿la skill evita una evaluación artificialmente perfecta?
+
+## Actividad: construir desde cero
+
+1. Cree la carpeta y el `SKILL.md`.
+2. Defina descripción y límites de activación.
+3. Vincule script y referencia.
+4. Ejecute un dataset.
+5. Intercambie la skill y pruebe otro dataset.
+
+## Casos de evaluación
+
+| Caso | Resultado esperado |
+|---|---|
+| Directo | activa la skill y ejecuta el pipeline |
+| Incompleto | solicita target o estrategia faltante |
+| Fuga | advierte y exige exclusión explícita |
+| Clasificación | no activa o explica el límite |
+
+## Evidencia de salida
+
+```text
+artifacts/<caso>/
+├── regression-report.json
+└── model-card.md
+```
+
+Conserve configuración, advertencias, métricas de los tres modelos y regla de selección.
+
+## Cierre
+
+- La herramienta calcula.
+- La skill enseña cuándo y cómo usarla.
+- El agente conserva la responsabilidad de interpretar y comunicar.
+- Reutilización significa superar datasets distintos sin ocultar fallos.
+
+## Próxima sesión
+
+### Metaskills con Qwen
+
+Construiremos una skill que transforma un brief en el borrador validado de otra skill.
